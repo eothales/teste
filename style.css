@@ -1,0 +1,263 @@
+/* Variáveis de Cores */
+:root {
+    --primary-red: #ff3333;
+    --dark-background: #111111;
+    --text-color: #f0f0f0;
+    --post-background: #333333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    width: 100%;
+    font-family: 'Arial', sans-serif;
+    overflow-x: hidden;
+    background-color: var(--dark-background);
+    color: var(--text-color);
+}
+
+/* Estrutura */
+.screen {
+    width: 100%;
+    min-height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    transition: opacity 0.8s ease-in-out;
+    opacity: 0;
+}
+
+.screen.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* Intro */
+#intro-screen {
+    background-color: #1a1a1a;
+    text-align: center;
+}
+
+.intro-content {
+    animation: fadeIn 2s ease-in-out;
+}
+
+.fade-in-title {
+    font-size: 8vw;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.red-text {
+    color: var(--primary-red);
+}
+
+.shine-button {
+    background: var(--primary-red);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    margin-top: 50px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 15px var(--primary-red);
+    transition: transform 0.3s ease;
+}
+
+.shine-button:hover {
+    transform: scale(1.05);
+}
+
+/* Posts */
+#main-content {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; 
+    padding-top: 50px;
+    min-height: 100vh;
+    background: linear-gradient(-45deg, #1f1f1f, #0a0a0a, #1f1f1f, #0a0a0a);
+    background-size: 400% 400%;
+    animation: gradientAnimation 15s ease infinite;
+}
+
+.posts-container {
+    width: 90%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-bottom: 50px;
+}
+
+.post {
+    background-color: var(--post-background);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    min-height: 80px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s, transform 0.5s;
+}
+
+.post p {
+    font-size: 1.3rem;
+    border-left: 4px solid var(--primary-red);
+    padding-left: 15px;
+}
+
+/* Jogo */
+#heart-mender-game {
+    width: 90%;
+    max-width: 650px;
+    margin: 80px auto;
+    text-align: center;
+    color: var(--text-color);
+    padding: 40px 30px;
+    background-color: #1a1a1a;
+    border-radius: 15px;
+    box-shadow: 0 0 40px rgba(255, 51, 51, 0.2);
+    opacity: 0; 
+    transition: opacity 1s ease-in;
+}
+
+#heart-mender-game.active {
+    opacity: 1;
+}
+
+#heart-mender-game h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: var(--primary-red);
+}
+
+#game-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+#target-area {
+    width: 250px;
+    height: 250px;
+    position: relative;
+    border: 2px dashed var(--primary-red);
+    border-radius: 10px;
+    background-color: #0f0f0f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s ease;
+}
+
+#puzzle-pieces-container {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    padding: 10px 0;
+}
+
+/* Peças do coração */
+.puzzle-piece {
+    cursor: grab;
+    width: 90px;
+    height: 90px;
+    background-color: var(--primary-red);
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transform: rotate(calc(var(--rotation) * 1deg));
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.puzzle-piece.dragging {
+    opacity: 0.7;
+    transform: scale(1.1);
+    box-shadow: 0 0 20px var(--primary-red);
+}
+
+/* CORREÇÃO APLICADA: Deixando a peça visível e com cor ao ser colocada */
+.puzzle-piece.placed {
+    cursor: default;
+    opacity: 1;
+    position: absolute;
+    /* Remove a visibilidade para que a peça mantenha a cor e texto originais */
+    /* background-color: transparent; e color: transparent; foram removidos */
+    box-shadow: none;
+}
+
+/* Botão "Descubra a Verdade" - centralizado abaixo do coração */
+#discover-button {
+    display: block;
+    margin: 40px auto 0 auto;
+    background: var(--primary-red);
+    color: white;
+    border: none;
+    padding: 25px 50px;
+    font-size: 1.6rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 40px;
+    transition: background 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 0 25px var(--primary-red);
+    text-align: center;
+}
+
+/* Adicionais - Partículas e Corações */
+@keyframes heart-float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.1; }
+    100% { transform: translateY(-500px) rotate(30deg); opacity: 0; }
+}
+
+.cracked-heart {
+    position: fixed;
+    font-size: 2rem;
+    color: var(--primary-red);
+    pointer-events: none;
+    opacity: 0;
+    animation: heart-float 10s linear infinite;
+    z-index: 5;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .fade-in-title {
+        font-size: 12vw;
+    }
+    .shine-button {
+        padding: 10px 20px;
+        font-size: 1.2rem;
+    }
+    .post {
+        padding: 15px;
+    }
+    .post p {
+        font-size: 1rem;
+    }
+    #target-area {
+        width: 200px;
+        height: 200px;
+    }
+    #discover-button {
+        padding: 14px 30px;
+        font-size: 1.2rem;
+    }
+}

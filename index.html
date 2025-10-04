@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadê o Amor? - É o Thal3s</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="intro-screen" class="screen active">
+        <div class="intro-content">
+            <h1 class="fade-in-title">
+                Cadê o <span class="red-text">Amor?</span>
+            </h1>
+            <button id="start-button" class="shine-button">
+                Iniciar a Procura
+            </button>
+        </div>
+    </div>
+
+    <div id="main-content" class="screen">
+        <div class="posts-container"></div>
+        
+        <div id="heart-mender-game">
+            <h2>Reparador de Corações</h2>
+            <div id="game-area">
+                <div id="target-area"></div>
+                <div id="puzzle-pieces-container"></div>
+            </div>
+            <button id="discover-button" style="display: none;">
+                Descubra a Verdade
+            </button>
+        </div>
+    </div>
+
+    <div id="particle-emitter"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
